@@ -70,12 +70,37 @@ canvas {
   display: flex;
   opacity: 1;
 }
-.envelope {
-  position: relative;
-  width: 260px; height: 170px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
+let opened = false;
+
+function openLetter() {
+  if (opened) return;
+  opened = true;
+
+  flap.classList.add("open");
+
+  setTimeout(function () {
+    intro.classList.remove("visible");
+    intro.style.opacity = "0";
+
+    setTimeout(function () {
+      intro.style.display = "none";
+      mainContainer.style.display = "block";
+
+      lineEl.textContent = "";
+      charIndex = 0;
+      typing();
+
+    }, 1200);
+
+  }, 1000);
+}
+
+envelope.addEventListener("click", openLetter);
+
+envelope.addEventListener("touchend", function (e) {
+  e.preventDefault();
+  openLetter();
+});
 }
 .front {
   position: absolute;
@@ -649,7 +674,36 @@ I would choose love over fear.</div>
   }
 
   /* ── Show Ending ── */
-  function showEnding() {
+  let endingShown = false;
+
+function showEnding() {
+
+  if (endingShown) return;
+  endingShown = true;
+
+  confetti();
+  fireworks();
+
+  if (typingTimer) clearTimeout(typingTimer);
+
+  card.style.opacity = "0";
+
+  setTimeout(function () {
+
+    card.innerHTML =
+      '<div class="ending-card-title">❤️</div>' +
+      '<h2 style="margin-top:20px;">No Matter What Happens...</h2>' +
+      '<p style="font-size:24px;line-height:45px;margin-top:40px;">' +
+      'You will always have a special place inside my heart.<br><br>' +
+      'I never wanted to lose you.<br><br>' +
+      "I'm Sorry...<br><br>Forever." +
+      '</p>' +
+      '<div class="ending-card-sig">Made by Sarthak ❤️</div>';
+
+    card.style.opacity = "1";
+
+  }, 1200);
+}
     confetti();
     fireworks();
     if (typingTimer) clearTimeout(typingTimer);
